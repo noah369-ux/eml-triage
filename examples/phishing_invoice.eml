@@ -1,0 +1,50 @@
+Return-Path: <bounce@mailer-drop.example>
+Received: from mx.recipient.example (mx.recipient.example [198.51.100.20])
+	by inbox.recipient.example with ESMTPS id p3
+	for <ap@recipient.example>;
+	Fri, 18 Dec 2026 09:15:40 -0800
+Received: from relay.evil-sender.example (relay.evil-sender.example [203.0.113.77])
+	by mx.recipient.example with ESMTP id p2
+	for <ap@recipient.example>;
+	Fri, 18 Dec 2026 09:14:10 -0800
+Received: from workstation.evil-sender.example (workstation.evil-sender.example [10.0.0.8])
+	by relay.evil-sender.example with ESMTP id p1;
+	Fri, 18 Dec 2026 09:20:00 -0800
+Authentication-Results: mx.recipient.example;
+	spf=fail smtp.mailfrom=mailer-drop.example;
+	dkim=none;
+	dmarc=fail header.from=trusted-vendor.example
+Received-SPF: fail (mx.recipient.example: domain of mailer-drop.example does not designate 203.0.113.77 as permitted sender)
+From: "Accounts Payable <billing@trusted-vendor.example>" <invoices@evil-sender.example>
+To: ap@recipient.example
+Reply-To: payments@other-domain.example
+Subject: Overdue invoice 18422 - payment required
+Date: Fri, 18 Dec 2026 09:13:02 -0800
+Message-ID: <invoice-18422@evil-sender.example>
+X-Originating-IP: [203.0.113.77]
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="phish-boundary"
+
+--phish-boundary
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Invoice 18422 is overdue. Review the attached statement and confirm payment:
+https://xn--paypa1-login-9db.example/invoice/18422
+
+Accounts Payable
+
+--phish-boundary
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<html><body><p>Invoice 18422 is overdue.</p><p><a href="https://xn--paypa1-login-9db.example/invoice/18422">View invoice</a></p></body></html>
+--phish-boundary
+Content-Type: text/html; charset="utf-8"
+Content-Disposition: attachment; filename="invoice_18422.html"
+Content-Transfer-Encoding: 7bit
+
+<html><body><h1>Invoice 18422</h1><p>Sign in to view the statement:</p><p><a href="https://xn--paypa1-login-9db.example/secure/login">Continue</a></p></body></html>
+--phish-boundary--

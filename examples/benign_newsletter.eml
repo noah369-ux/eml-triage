@@ -1,0 +1,45 @@
+Return-Path: <news@newsletter.example>
+Received: from mx.recipient.example (mx.recipient.example [198.51.100.20])
+	by inbox.recipient.example with ESMTPS id r3
+	for <reader@recipient.example>;
+	Fri, 18 Dec 2026 08:12:44 -0800
+Received: from outbound.newsletter.example (outbound.newsletter.example [203.0.113.40])
+	by mx.recipient.example with ESMTPS id r2
+	for <reader@recipient.example>;
+	Fri, 18 Dec 2026 08:12:31 -0800
+Received: from app.newsletter.example (app.newsletter.example [203.0.113.15])
+	by outbound.newsletter.example with ESMTP id r1;
+	Fri, 18 Dec 2026 08:12:18 -0800
+Authentication-Results: mx.recipient.example;
+	spf=pass smtp.mailfrom=newsletter.example;
+	dkim=pass header.d=newsletter.example;
+	dmarc=pass header.from=newsletter.example
+Received-SPF: pass (mx.recipient.example: domain of newsletter.example designates 203.0.113.40 as permitted sender)
+DKIM-Signature: v=1; a=rsa-sha256; d=newsletter.example; s=news; c=relaxed/relaxed;
+	h=from:to:subject:date:message-id;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=c3ludGhldGljLXNpZ25hdHVyZS1mb3ItZXhhbXBsZS1vbmx5
+From: "Weekly Notes" <news@newsletter.example>
+To: reader@recipient.example
+Reply-To: news@newsletter.example
+Subject: This week in the garden
+Date: Fri, 18 Dec 2026 08:12:10 -0800
+Message-ID: <weekly-20261218@newsletter.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="benign-boundary"
+
+--benign-boundary
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+This week's notes are up at https://newsletter.example/issues/2026-12-18
+Thanks for reading.
+
+--benign-boundary
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<html><body><p>Hello,</p><p>This week's notes are up at <a href="https://newsletter.example/issues/2026-12-18">the latest issue</a>.</p></body></html>
+--benign-boundary--
